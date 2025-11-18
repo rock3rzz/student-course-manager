@@ -1,0 +1,514 @@
+:root {
+  --bg: #f4f7f0;
+  --bg-soft: #ffffff;
+  --sidebar: #062515;
+  --sidebar-active: #0d3d22;
+  --accent: #1f8b3a;
+  --accent-soft: rgba(31, 139, 58, 0.12);
+  --accent-soft-strong: rgba(31, 139, 58, 0.18);
+  --text-main: #07140c;
+  --text-soft: #5e6b61;
+  --border-soft: #dde6d9;
+  --radius-lg: 18px;
+  --radius-md: 10px;
+  --shadow-soft: 0 22px 50px rgba(0, 0, 0, 0.08);
+}
+
+/* RESET */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, #f9fff2 0, #f4f7f0 40%, #edf3e8 100%);
+  color: var(--text-main);
+}
+
+body {
+  font-size: 15px;
+}
+
+/* SHELL LAYOUT */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+}
+
+.app-sidebar {
+  width: 240px;
+  background: var(--sidebar);
+  color: #f0fff5;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 18px 14px;
+}
+
+/* BRANDING */
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.app-brand-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #26c75c, #0b8c3b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.app-brand-text-title {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.app-brand-text-sub {
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+/* SIDEBAR NAV */
+
+.app-sidebar-section-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  opacity: 0.6;
+  margin: 16px 4px 6px;
+}
+
+.app-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.app-nav-link {
+  display: block;
+  text-decoration: none;
+  color: #e6f6ec;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 4px;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.08s ease;
+}
+
+.app-nav-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-1px);
+}
+
+.app-nav-link.active {
+  background: var(--sidebar-active);
+  color: #ffffff;
+}
+
+.app-sidebar-footer {
+  margin-top: auto;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+/* MAIN AREA */
+
+.app-main {
+  flex: 1;
+  padding: 24px 32px 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main-inner {
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* PAGE HEADER */
+
+.page-header {
+  margin-bottom: 18px;
+}
+
+.page-title {
+  font-size: 28px;
+  letter-spacing: 0.01em;
+  margin: 0 0 6px;
+}
+
+.page-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+/* ACTION BUTTONS */
+
+.header-actions {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  border-radius: 999px;
+  border: none;
+  padding: 9px 18px;
+  font-size: 13px;
+  cursor: pointer;
+  font-weight: 550;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 14px 30px rgba(31, 139, 58, 0.35);
+}
+
+.btn-primary:hover {
+  background: #167632;
+}
+
+.btn-outline {
+  background: white;
+  color: var(--accent);
+  border: 1px solid rgba(31, 139, 58, 0.3);
+}
+
+.btn-outline:hover {
+  background: #f4fbf6;
+}
+
+/* DASHBOARD TOP METRICS */
+
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.metric-block {
+  background: var(--bg-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 20px 22px 22px;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.metric-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-soft);
+  margin-bottom: 6px;
+}
+
+.metric-value {
+  font-size: 30px;
+  font-weight: 650;
+  margin-bottom: 6px;
+}
+
+.metric-note {
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+/* flatten pill into a normal line of text */
+.metric-chip {
+  display: block;
+  padding: 0;
+  margin-top: 6px;
+  border-radius: 0;
+  background: none;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+/* GENERIC CARD */
+
+.card {
+  background: var(--bg-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 22px 24px 24px;
+}
+
+/* BOTTOM GRID: QUICK ACTIONS + CALENDAR */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 2fr);
+  gap: 18px;
+}
+
+/* QUICK ACTIONS CARD */
+
+.quicklist-title {
+  font-size: 20px;
+  font-weight: 640;
+  margin-bottom: 12px;
+}
+
+.quicklist-description {
+  font-size: 15px;
+  color: var(--text-soft);
+  margin-bottom: 14px;
+}
+
+.quicklist-ul {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 15px;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.quicklist-ul li {
+  margin-bottom: 6px;
+}
+
+.quicklist-ul li strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* ACADEMIC SNAPSHOT CARD */
+
+.calendar-title-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.calendar-title {
+  font-size: 18px;
+  font-weight: 620;
+}
+
+.calendar-subtitle {
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+/* CALENDAR TABLE */
+
+.calendar-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.calendar-table th,
+.calendar-table td {
+  text-align: center;
+  padding: 7px 0;
+}
+
+.calendar-table thead {
+  background: #f2f9f3;
+}
+
+.calendar-table tbody tr:nth-child(odd) {
+  background: #fcfefb;
+}
+
+.calendar-table tbody tr:nth-child(even) {
+  background: #f7fbf5;
+}
+
+.calendar-today {
+  background: var(--accent-soft-strong) !important;
+  font-weight: 600;
+}
+
+/* TABLE PAGES (students, courses, filter) */
+
+.table-card {
+  background: var(--bg-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 16px 18px 18px;
+}
+
+.table-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.table-title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.table-subtitle {
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table thead {
+  background: #f3f7f1;
+}
+
+.table th,
+.table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #edf2e8;
+  text-align: left;
+}
+
+.table tbody tr:hover {
+  background: #f8fbf6;
+}
+
+.table th {
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.tag {
+  display: inline-flex;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #e7f6ea;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 550;
+}
+
+/* FORMS: add / edit student */
+
+.form-card {
+  background: var(--bg-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 18px 22px 20px;
+}
+
+.form-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.form-title {
+  font-size: 20px;
+  font-weight: 620;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.form-input,
+.form-select {
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  padding: 7px 9px;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.form-input:focus,
+.form-select:focus {
+  outline: 1px solid var(--accent-soft-strong);
+  border-color: var(--accent-soft-strong);
+}
+
+.form-actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+}
+
+/* FILTER PAGE EMPTY STATE */
+
+.empty-state {
+  font-size: 13px;
+  color: var(--text-soft);
+  margin-top: 8px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
+  .app-sidebar {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .app-main {
+    padding: 16px;
+  }
+
+  .metrics-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
